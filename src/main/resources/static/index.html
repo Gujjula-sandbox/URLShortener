@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="page-shell">
+    <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+            <p class="eyebrow">URL Shortener</p>
+            <h1 id="page-title">Create a short link</h1>
+            <p class="lede">Paste a full HTTP or HTTPS URL and generate a compact link using the local API.</p>
+        </div>
+
+        <form id="shorten-form" class="shorten-form" novalidate>
+            <div class="field">
+                <label for="url">Destination URL</label>
+                <input
+                        id="url"
+                        name="url"
+                        type="url"
+                        placeholder="https://example.com/products"
+                        autocomplete="url"
+                        required
+                >
+            </div>
+
+            <div class="field">
+                <label for="expiresAt">Expiration</label>
+                <input id="expiresAt" name="expiresAt" type="datetime-local">
+            </div>
+
+            <button id="submit-button" class="primary-button" type="submit">
+                <span class="button-label">Shorten URL</span>
+                <span class="button-loader" aria-hidden="true"></span>
+            </button>
+        </form>
+
+        <section id="result-panel" class="result-panel" hidden aria-live="polite">
+            <div>
+                <p class="result-label">Short URL</p>
+                <a id="short-url" href="#" target="_blank" rel="noreferrer"></a>
+            </div>
+            <button id="copy-button" class="icon-button" type="button" aria-label="Copy short URL" title="Copy short URL">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M8 8h10v12H8z"></path>
+                    <path d="M6 16H4V4h12v2"></path>
+                </svg>
+            </button>
+        </section>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

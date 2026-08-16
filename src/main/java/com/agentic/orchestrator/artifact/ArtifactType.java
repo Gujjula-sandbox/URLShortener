@@ -1,0 +1,13 @@
+package com.agentic.orchestrator.artifact;
+
+public enum ArtifactType {
+    NORMALIZED_REQUIREMENT,
+    ENGINEERING_PLAN,
+    ARCHITECTURE_ASSESSMENT,
+    SECURITY_ASSESSMENT,
+    TEST_PLAN,
+    POLICY_EVALUATION,
+    ROLLBACK_RECORD,
+    WORKFLOW_METRICS,
+    RELEASE_READINESS_REPORT
+}
